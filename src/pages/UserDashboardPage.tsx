@@ -18,13 +18,11 @@ export const UserDashboardPage: React.FC = () => {
   const lang = user?.preferredLanguage;
   const prefLang = getLanguageByCode(user?.preferredLanguage || 'es');
 
-  // Real statistics derived exclusively from actual MongoDB user history
   const userHistory = history || [];
   const textCount = userHistory.filter(h => h.category === 'text').length;
   const imageCount = userHistory.filter(h => h.category === 'image').length;
   const voiceCount = userHistory.filter(h => h.category === 'voice').length;
 
-  // Calculate real Words Translated from user history
   const realWordsTranslated = userHistory.reduce((acc, item) => {
     if (item.sourceText) {
       const words = item.sourceText.trim().split(/\s+/).filter(Boolean).length;
@@ -33,7 +31,6 @@ export const UserDashboardPage: React.FC = () => {
     return acc;
   }, 0);
 
-  // Determine Favorite Language from real usage
   const targetCounts: Record<string, number> = {};
   userHistory.forEach(h => {
     if (h.targetLang) {
@@ -73,25 +70,25 @@ export const UserDashboardPage: React.FC = () => {
   };
 
   const stats = [
-    { title: getUIString(lang, 'lblTextTranslations'), value: textCount.toString(), icon: Type, color: 'text-indigo-400', bg: 'bg-indigo-500/10 border-indigo-500/30' },
-    { title: getUIString(lang, 'lblImageTranslations'), value: imageCount.toString(), icon: ImageIcon, color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/30' },
-    { title: getUIString(lang, 'lblVoiceTranslations'), value: voiceCount.toString(), icon: Mic, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/30' },
+    { title: getUIString(lang, 'lblTextTranslations'), value: textCount.toString(), icon: Type, color: 'text-[#8F573F] dark:text-[#C58D70]', bg: 'bg-[#FFFFFF] dark:bg-[#2D221E] border-[#E4D9CE] dark:border-[#594238]' },
+    { title: getUIString(lang, 'lblImageTranslations'), value: imageCount.toString(), icon: ImageIcon, color: 'text-[#C58D70] dark:text-[#D6C6BA]', bg: 'bg-[#FFFFFF] dark:bg-[#2D221E] border-[#E4D9CE] dark:border-[#594238]' },
+    { title: getUIString(lang, 'lblVoiceTranslations'), value: voiceCount.toString(), icon: Mic, color: 'text-[#8F573F] dark:text-[#C58D70]', bg: 'bg-[#FFFFFF] dark:bg-[#2D221E] border-[#E4D9CE] dark:border-[#594238]' },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header Banner */}
-      <div className="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+      <div className="p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_4px_16px_rgba(80,55,40,0.06)]">
         <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
-          <AvatarImage avatarId={user?.avatarId || 'm1'} className="w-20 h-20 border-2 border-indigo-500/40 shadow-xl" />
+          <AvatarImage avatarId={user?.avatarId || 'm1'} className="w-20 h-20 border-2 border-[#8F573F]/30 shadow-sm" />
           <div className="space-y-1">
             <div className="flex items-center justify-center sm:justify-start space-x-2">
-              <h1 className="text-2xl font-extrabold text-white">{user?.name || 'User Profile'}</h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[10px] uppercase font-bold tracking-wider">
+              <h1 className="text-2xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">{user?.name || 'User Profile'}</h1>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F2E5DC] text-[#3A2A24] dark:bg-[#382A24] dark:text-[#F8F2EB] border border-[#E4D9CE] dark:border-[#594238] text-[10px] uppercase font-bold tracking-wider">
                 {user?.tier || 'Pro'} Member
               </span>
             </div>
-            <p className="text-xs text-slate-400">{user?.email}</p>
+            <p className="text-xs text-[#756B63] dark:text-[#D6C6BA]">{user?.email}</p>
           </div>
         </div>
 
@@ -99,29 +96,29 @@ export const UserDashboardPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           <button
             onClick={() => navigate('/settings')}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-indigo-600/30 transition-all"
+            className="px-4 py-2.5 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-white text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>{getUIString(lang, 'btnEditProfile')}</span>
           </button>
           <button
             onClick={() => navigate('/settings')}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-semibold hover:border-slate-700 flex items-center space-x-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#D8C8BC] dark:border-[#594238] text-[#3A2A24] dark:text-[#F8F2EB] text-xs font-semibold hover:bg-[#F5F1EA] dark:hover:bg-[#382A24] flex items-center space-x-1.5 transition-colors cursor-pointer"
           >
-            <Key className="w-4 h-4 text-amber-400" />
+            <Key className="w-4 h-4 text-[#8F573F] dark:text-[#C58D70]" />
             <span>{getUIString(lang, 'btnChangePassword')}</span>
           </button>
           <button
             onClick={handleDeleteAccount}
             disabled={isDeleting}
-            className="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold hover:bg-rose-500/20 flex items-center space-x-1.5"
+            className="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-500/20 flex items-center space-x-1.5 transition-colors cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             <span>Delete Account</span>
           </button>
           <button
             onClick={() => { logout(); navigate('/auth'); }}
-            className="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-800 flex items-center space-x-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#D8C8BC] dark:border-[#594238] text-[#3A2A24] dark:text-[#F8F2EB] text-xs font-semibold hover:bg-[#F5F1EA] dark:hover:bg-[#382A24] flex items-center space-x-1.5 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>{getUIString(lang, 'navLogout')}</span>
@@ -130,56 +127,56 @@ export const UserDashboardPage: React.FC = () => {
       </div>
 
       {/* User Information Details Card */}
-      <div className="p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
-        <h3 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center gap-2">
-          <User className="w-5 h-5 text-indigo-400" />
+      <div className="p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-6 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
+        <h3 className="text-base font-bold text-[#2B2521] dark:text-[#F8F2EB] border-b border-[#E4D9CE] dark:border-[#594238] pb-3 flex items-center gap-2">
+          <User className="w-5 h-5 text-[#8F573F] dark:text-[#C58D70]" />
           {getUIString(lang, 'lblPersonalDetails')}
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblFullName')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblFullName')}
             </span>
-            <p className="text-sm font-semibold text-white">{user?.name || '—'}</p>
+            <p className="text-sm font-semibold text-[#2B2521] dark:text-[#F8F2EB]">{user?.name || '—'}</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblEmail')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblEmail')}
             </span>
-            <p className="text-sm font-semibold text-white">{user?.email || '—'}</p>
+            <p className="text-sm font-semibold text-[#2B2521] dark:text-[#F8F2EB]">{user?.email || '—'}</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblMobile')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblMobile')}
             </span>
-            <p className="text-sm font-semibold text-white">{user?.mobileNumber || 'Not provided'}</p>
+            <p className="text-sm font-semibold text-[#2B2521] dark:text-[#F8F2EB]">{user?.mobileNumber || 'Not provided'}</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblLocation')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblLocation')}
             </span>
-            <p className="text-sm font-semibold text-white">{user?.villageCity || 'Not provided'}</p>
+            <p className="text-sm font-semibold text-[#2B2521] dark:text-[#F8F2EB]">{user?.villageCity || 'Not provided'}</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblPreferredLanguage')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <Globe className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblPreferredLanguage')}
             </span>
-            <p className="text-sm font-semibold text-indigo-300 flex items-center gap-2">
+            <p className="text-sm font-semibold text-[#8F573F] dark:text-[#C58D70] flex items-center gap-2">
               <span>{prefLang.flag}</span>
               <span>{prefLang.name}</span>
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-indigo-400" /> {getUIString(lang, 'lblMemberSince')}
+          <div className="p-4 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] space-y-1">
+            <span className="text-[10px] uppercase font-bold text-[#756B63] dark:text-[#D6C6BA] flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" /> {getUIString(lang, 'lblMemberSince')}
             </span>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-[#2B2521] dark:text-[#F8F2EB]">
               {user?.joinedDate ? new Date(user.joinedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'August 2026'}
             </p>
           </div>
@@ -188,8 +185,8 @@ export const UserDashboardPage: React.FC = () => {
 
       {/* Translation Usage Metrics */}
       <div className="space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center gap-2">
-          <FileText className="w-5 h-5 text-indigo-400" />
+        <h3 className="text-base font-bold text-[#2B2521] dark:text-[#F8F2EB] flex items-center gap-2">
+          <FileText className="w-5 h-5 text-[#8F573F] dark:text-[#C58D70]" />
           {getUIString(lang, 'lblStatsTitle')}
         </h3>
 
@@ -197,28 +194,28 @@ export const UserDashboardPage: React.FC = () => {
           {stats.map((s) => {
             const Icon = s.icon;
             return (
-              <div key={s.title} className={`p-6 rounded-3xl bg-slate-900 border ${s.bg} backdrop-blur-md space-y-3`}>
+              <div key={s.title} className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-3 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{s.title}</span>
+                  <span className="text-[10px] font-bold text-[#756B63] dark:text-[#D6C6BA] uppercase tracking-wider">{s.title}</span>
                   <Icon className={`w-5 h-5 ${s.color}`} />
                 </div>
-                <p className="text-3xl font-extrabold text-white">{s.value}</p>
-                <div className="flex items-center text-[10px] text-emerald-400 space-x-1">
-                  <CheckCircle2 className="w-3 h-3" />
+                <p className="text-3xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">{s.value}</p>
+                <div className="flex items-center text-[10px] text-[#8F573F] dark:text-[#C58D70] space-x-1 font-medium">
+                  <CheckCircle2 className="w-3 h-3 text-[#C58D70]" />
                   <span>Real MongoDB metrics</span>
                 </div>
               </div>
             );
           })}
 
-          <div className="p-6 rounded-3xl bg-slate-900 border bg-purple-500/10 border-purple-500/30 backdrop-blur-md space-y-3">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-3 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Words Translated</span>
-              <FileText className="w-5 h-5 text-purple-400" />
+              <span className="text-[10px] font-bold text-[#756B63] dark:text-[#D6C6BA] uppercase tracking-wider">Words Translated</span>
+              <FileText className="w-5 h-5 text-[#C58D70]" />
             </div>
-            <p className="text-3xl font-extrabold text-white">{realWordsTranslated}</p>
-            <div className="flex items-center text-[10px] text-purple-300 space-x-1">
-              <CheckCircle2 className="w-3 h-3" />
+            <p className="text-3xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">{realWordsTranslated}</p>
+            <div className="flex items-center text-[10px] text-[#8F573F] dark:text-[#C58D70] space-x-1 font-medium">
+              <CheckCircle2 className="w-3 h-3 text-[#C58D70]" />
               <span>Sum of translated words</span>
             </div>
           </div>
@@ -226,39 +223,39 @@ export const UserDashboardPage: React.FC = () => {
 
         {/* Favorite Language & Last Translation Info */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-2 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
+            <span className="text-xs font-bold text-[#756B63] dark:text-[#D6C6BA] uppercase tracking-wider block">
               {getUIString(lang, 'lblFavoriteLanguage')}
             </span>
-            <p className="text-base font-bold text-indigo-300">{favoriteLangDisplay}</p>
+            <p className="text-base font-bold text-[#8F573F] dark:text-[#C58D70]">{favoriteLangDisplay}</p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-2 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
+            <span className="text-xs font-bold text-[#756B63] dark:text-[#D6C6BA] uppercase tracking-wider flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#8F573F] dark:text-[#C58D70]" />
               {getUIString(lang, 'lblLastTranslation')}
             </span>
-            <p className="text-xs font-medium text-slate-300 truncate">{lastTranslationDisplay}</p>
+            <p className="text-xs font-medium text-[#2B2521] dark:text-[#F8F2EB] truncate">{lastTranslationDisplay}</p>
           </div>
         </div>
 
         {/* Recent Activity List */}
-        <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
-          <h4 className="text-sm font-bold text-white flex items-center gap-2">
-            <Activity className="w-4 h-4 text-indigo-400" />
+        <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-4 shadow-[0_4px_16px_rgba(80,55,40,0.04)]">
+          <h4 className="text-sm font-bold text-[#2B2521] dark:text-[#F8F2EB] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#8F573F] dark:text-[#C58D70]" />
             Recent Activity List
           </h4>
           {userHistory.length === 0 ? (
-            <p className="text-xs text-slate-500 py-4 text-center">No recent translation activity found in MongoDB.</p>
+            <p className="text-xs text-[#756B63] dark:text-[#D6C6BA] py-4 text-center">No recent translation activity found in MongoDB.</p>
           ) : (
             <div className="space-y-2.5">
               {userHistory.slice(0, 5).map((item) => (
-                <div key={item.id} className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-between text-xs">
+                <div key={item.id} className="p-3.5 rounded-xl bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] flex items-center justify-between text-xs">
                   <div className="flex items-center space-x-3 truncate">
-                    <span className="font-mono text-indigo-400 font-bold uppercase shrink-0">{item.sourceLang} → {item.targetLang}</span>
-                    <span className="text-slate-300 truncate">{item.sourceText}</span>
+                    <span className="font-mono text-[#8F573F] dark:text-[#C58D70] font-bold uppercase shrink-0">{item.sourceLang} → {item.targetLang}</span>
+                    <span className="text-[#2B2521] dark:text-[#F8F2EB] truncate">{item.sourceText}</span>
                   </div>
-                  <span className="text-[10px] text-slate-500 shrink-0 ml-2">{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                  <span className="text-[10px] text-[#756B63] dark:text-[#D6C6BA] shrink-0 ml-2">{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
               ))}
             </div>

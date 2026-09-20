@@ -1,6 +1,7 @@
 import { SmartToolType, ToneType } from '../types';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
 export class ApiService {
   static async translate(text: string, sourceLang: string, targetLang: string) {

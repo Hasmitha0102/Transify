@@ -1,48 +1,63 @@
 // Web Speech Synthesis & Recognition Service
+import {
+  speakText,
+  stopSpeech,
+  getAvailableVoices,
+  BCP47_LANGUAGE_MAP,
+  SpeechResult
+} from '../utils/speech';
+
+export type { SpeechResult };
 
 export class SpeechService {
-  private static synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
-
-  static speak(text: string, langCode: string, rate = 1.0, pitch = 1.0): void {
-    if (!this.synth) return;
-
-    this.synth.cancel(); // Stop any ongoing speech
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-
-    // Try to match exact language voice
-    const voices = this.synth.getVoices();
-    const matchedVoice = voices.find(v => v.lang.startsWith(langCode));
-    if (matchedVoice) {
-      utterance.voice = matchedVoice;
-    } else {
-      utterance.lang = langCode;
-    }
-
-    this.synth.speak(utterance);
+  /**
+   * Speak text in the given language using centralized TTS engine.
+   * Resolves with SpeechResult indicating success or why voice is unavailable.
+   */
+  static async speak(text: string, langCode: string, rate = 1.0, pitch = 1.0): Promise<SpeechResult> {
+    return speakText(text, langCode, { rate, pitch });
   }
 
+  /**
+   * Stop any currently ongoing speech playback
+   */
   static stop(): void {
-    if (this.synth) {
-      this.synth.cancel();
-    }
+    stopSpeech();
   }
 
+  /**
+   * Fetch currently available voices asynchronously
+   */
+  static async getVoices(): Promise<SpeechSynthesisVoice[]> {
+    return getAvailableVoices();
+  }
+
+  /**
+   * Check if speech recognition is supported in this browser
+   */
   static isSpeechRecognitionSupported(): boolean {
     if (typeof window === 'undefined') return false;
     return 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
   }
 
-  static createRecognition(langCode: string, onResult: (text: string) => void, onError?: (err: any) => void): any {
+  /**
+   * Create a Web Speech Recognition instance
+   */
+  static createRecognition(
+    langCode: string,
+    onResult: (text: string) => void,
+    onError?: (err: any) => void
+  ): any {
     if (!this.isSpeechRecognitionSupported()) return null;
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = true;
-    recognition.lang = langCode === 'auto' ? 'en-US' : langCode;
+
+    const cleanCode = (langCode === 'auto' ? 'en' : langCode || 'en').toLowerCase().trim();
+    const primaryBcp47 = (BCP47_LANGUAGE_MAP[cleanCode] && BCP47_LANGUAGE_MAP[cleanCode][0]) || 'en-US';
+    recognition.lang = primaryBcp47;
 
     recognition.onresult = (event: any) => {
       let currentTranscript = '';

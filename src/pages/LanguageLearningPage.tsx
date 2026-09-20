@@ -102,50 +102,56 @@ export const LanguageLearningPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header & XP Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between bg-gradient-to-r from-slate-900 via-indigo-950/50 to-slate-900 p-6 rounded-3xl border border-slate-800 gap-4">
+      <div className="flex flex-col md:flex-row items-center justify-between bg-white dark:bg-[#2D221E] p-6 rounded-3xl border border-[#E4D9CE] dark:border-[#594238] gap-4 shadow-sm">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
-            <GraduationCap className="w-8 h-8 text-emerald-400" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB] flex items-center gap-3">
+            <GraduationCap className="w-8 h-8 text-[#8F573F] dark:text-[#C58D70]" />
             Language Learning Hub
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Master vocabulary, practice pronunciation, and earn daily challenge XP badges.</p>
+          <p className="text-xs text-[#756B63] dark:text-[#D6C6BA] mt-1">Master vocabulary, practice pronunciation, and earn daily challenge XP badges.</p>
         </div>
 
         <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-2 px-4 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
-            <Flame className="w-4 h-4 fill-amber-400" />
+          <div className="flex items-center space-x-2 px-4 py-2 rounded-2xl bg-[#F2E5DC] dark:bg-[#49342B] border border-[#E4D9CE] dark:border-[#594238] text-[#8F573F] dark:text-[#C58D70] text-xs font-bold">
+            <Flame className="w-4 h-4 fill-[#8F573F] text-[#8F573F] dark:fill-[#C58D70] dark:text-[#C58D70]" />
             <span>{streak} Day Streak!</span>
           </div>
 
-          <div className="flex items-center space-x-2 px-4 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold">
-            <Trophy className="w-4 h-4" />
+          <div className="flex items-center space-x-2 px-4 py-2 rounded-2xl bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-[#2B2521] dark:text-[#F8F2EB] text-xs font-bold">
+            <Trophy className="w-4 h-4 text-amber-600" />
             <span>{xp} XP Earned</span>
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center justify-center space-x-2 border-b border-slate-800 pb-4">
+      <div className="flex items-center justify-center space-x-2 border-b border-[#E4D9CE] dark:border-[#594238] pb-4">
         <button
           onClick={() => setActiveTab('wordOfDay')}
-          className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'wordOfDay' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-900 text-slate-400 hover:text-white'
+          className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === 'wordOfDay'
+              ? 'bg-[#8F573F] text-white shadow-sm'
+              : 'bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] text-[#756B63] dark:text-[#D6C6BA] hover:text-[#2B2521] dark:hover:text-[#F8F2EB]'
           }`}
         >
           Word of the Day
         </button>
         <button
           onClick={() => setActiveTab('flashcards')}
-          className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'flashcards' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-900 text-slate-400 hover:text-white'
+          className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === 'flashcards'
+              ? 'bg-[#8F573F] text-white shadow-sm'
+              : 'bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] text-[#756B63] dark:text-[#D6C6BA] hover:text-[#2B2521] dark:hover:text-[#F8F2EB]'
           }`}
         >
           Interactive Flashcards
         </button>
         <button
           onClick={() => setActiveTab('quiz')}
-          className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'quiz' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-900 text-slate-400 hover:text-white'
+          className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === 'quiz'
+              ? 'bg-[#8F573F] text-white shadow-sm'
+              : 'bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] text-[#756B63] dark:text-[#D6C6BA] hover:text-[#2B2521] dark:hover:text-[#F8F2EB]'
           }`}
         >
           Gamified Quiz
@@ -154,30 +160,35 @@ export const LanguageLearningPage: React.FC = () => {
 
       {/* Tab 1: Word of the Day */}
       {activeTab === 'wordOfDay' && (
-        <div className="max-w-2xl mx-auto p-8 rounded-3xl bg-slate-900 border border-slate-800 text-center space-y-6">
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] uppercase font-bold tracking-widest">
+        <div className="max-w-2xl mx-auto p-8 rounded-3xl bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] text-center space-y-6 shadow-sm">
+          <span className="px-3 py-1 rounded-full bg-[#F2E5DC] dark:bg-[#49342B] text-[#8F573F] dark:text-[#C58D70] border border-[#E4D9CE] dark:border-[#594238] text-[10px] uppercase font-bold tracking-widest inline-block">
             Word of the Day • French 🇫🇷
           </span>
 
           <div>
-            <h2 className="text-4xl font-extrabold text-white">Éphémère</h2>
-            <p className="text-sm text-slate-400 mt-1">/e.fe.mɛʁ/ • Adjective</p>
+            <h2 className="text-4xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">Éphémère</h2>
+            <p className="text-sm text-[#756B63] dark:text-[#D6C6BA] mt-1">/e.fe.mɛʁ/ • Adjective</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2">
-            <span className="font-bold text-indigo-400 uppercase tracking-wider text-[10px]">Meaning</span>
-            <p className="text-slate-200 text-sm font-semibold">Ephemeral; lasting for a very short time.</p>
+          <div className="p-4 rounded-2xl bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-xs space-y-2">
+            <span className="font-bold text-[#8F573F] dark:text-[#C58D70] uppercase tracking-wider text-[10px] block">Meaning</span>
+            <p className="text-[#2B2521] dark:text-[#F8F2EB] text-sm font-semibold">Ephemeral; lasting for a very short time.</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-indigo-950/20 border border-indigo-500/30 text-xs text-left space-y-1">
-            <span className="font-bold text-indigo-400 text-[10px] uppercase tracking-wider">Example Usage</span>
-            <p className="text-indigo-200 italic font-medium">"La beauté des fleurs de cerisier est éphémère."</p>
-            <p className="text-slate-400 text-[11px]">Translation: The beauty of cherry blossoms is short-lived.</p>
+          <div className="p-4 rounded-2xl bg-[#F2E5DC]/50 dark:bg-[#49342B]/60 border border-[#E4D9CE] dark:border-[#594238] text-xs text-left space-y-1">
+            <span className="font-bold text-[#8F573F] dark:text-[#C58D70] text-[10px] uppercase tracking-wider block">Example Usage</span>
+            <p className="text-[#2B2521] dark:text-[#F8F2EB] italic font-medium">"La beauté des fleurs de cerisier est éphémère."</p>
+            <p className="text-[#756B63] dark:text-[#D6C6BA] text-[11px]">Translation: The beauty of cherry blossoms is short-lived.</p>
           </div>
 
           <button
-            onClick={() => SpeechService.speak('Éphémère', 'fr')}
-            className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold inline-flex items-center space-x-2"
+            onClick={async () => {
+              const res = await SpeechService.speak('Éphémère', 'fr');
+              if (!res.success) {
+                addToast(res.message, 'warning');
+              }
+            }}
+            className="px-6 py-2.5 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-white text-xs font-bold inline-flex items-center space-x-2 cursor-pointer transition-colors shadow-sm"
           >
             <Volume2 className="w-4 h-4" />
             <span>Listen Pronunciation</span>
@@ -190,9 +201,9 @@ export const LanguageLearningPage: React.FC = () => {
         <div className="max-w-md mx-auto space-y-6 text-center">
           <div
             onClick={() => setIsFlipped(!isFlipped)}
-            className="w-full h-80 rounded-3xl bg-gradient-to-tr from-slate-900 via-indigo-950 to-slate-900 border-2 border-indigo-500/40 p-8 flex flex-col justify-between cursor-pointer shadow-2xl transition-all transform hover:scale-105"
+            className="w-full h-80 rounded-3xl bg-white dark:bg-[#2D221E] border-2 border-[#E4D9CE] dark:border-[#594238] p-8 flex flex-col justify-between cursor-pointer shadow-md transition-all transform hover:scale-[1.02]"
           >
-            <div className="flex justify-between items-center text-xs text-indigo-400 font-bold">
+            <div className="flex justify-between items-center text-xs text-[#8F573F] dark:text-[#C58D70] font-bold">
               <span>{flashcards[flashcardIndex].language}</span>
               <span>Card {flashcardIndex + 1} / {flashcards.length}</span>
             </div>
@@ -200,26 +211,31 @@ export const LanguageLearningPage: React.FC = () => {
             <div className="py-6">
               {!isFlipped ? (
                 <div>
-                  <h3 className="text-3xl font-extrabold text-white">{flashcards[flashcardIndex].word}</h3>
-                  <p className="text-xs text-slate-400 mt-2 font-mono">{flashcards[flashcardIndex].phonetic}</p>
-                  <p className="text-[10px] text-indigo-400 mt-4 uppercase tracking-widest font-bold">(Click card to reveal translation)</p>
+                  <h3 className="text-3xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">{flashcards[flashcardIndex].word}</h3>
+                  <p className="text-xs text-[#756B63] dark:text-[#D6C6BA] mt-2 font-mono">{flashcards[flashcardIndex].phonetic}</p>
+                  <p className="text-[10px] text-[#8F573F] dark:text-[#C58D70] mt-4 uppercase tracking-widest font-bold">(Click card to reveal translation)</p>
                 </div>
               ) : (
                 <div>
-                  <h3 className="text-2xl font-extrabold text-emerald-400">{flashcards[flashcardIndex].translation}</h3>
-                  <p className="text-xs text-slate-300 italic mt-4">"{flashcards[flashcardIndex].exampleSentence}"</p>
-                  <p className="text-[11px] text-slate-400 mt-1">{flashcards[flashcardIndex].exampleTranslation}</p>
+                  <h3 className="text-2xl font-extrabold text-[#8F573F] dark:text-[#C58D70]">{flashcards[flashcardIndex].translation}</h3>
+                  <p className="text-xs text-[#2B2521] dark:text-[#F8F2EB] italic mt-4">"{flashcards[flashcardIndex].exampleSentence}"</p>
+                  <p className="text-[11px] text-[#756B63] dark:text-[#D6C6BA] mt-1">{flashcards[flashcardIndex].exampleTranslation}</p>
                 </div>
               )}
             </div>
 
             <div className="flex justify-center">
               <button
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.stopPropagation();
-                  SpeechService.speak(flashcards[flashcardIndex].word, 'fr');
+                  const cardLang = flashcards[flashcardIndex].id === 'fc1' ? 'fr' : flashcards[flashcardIndex].id === 'fc2' ? 'es' : 'ja';
+                  const res = await SpeechService.speak(flashcards[flashcardIndex].word, cardLang);
+                  if (!res.success) {
+                    addToast(res.message, 'warning');
+                  }
                 }}
-                className="p-2 rounded-full bg-slate-900 border border-slate-800 text-indigo-400 hover:text-white"
+                className="p-2.5 rounded-full bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-[#8F573F] dark:text-[#C58D70] hover:bg-[#8F573F] hover:text-white transition-colors"
+                title="Listen Pronunciation"
               >
                 <Volume2 className="w-4 h-4" />
               </button>
@@ -232,7 +248,7 @@ export const LanguageLearningPage: React.FC = () => {
                 setFlashcardIndex(prev => (prev > 0 ? prev - 1 : flashcards.length - 1));
                 setIsFlipped(false);
               }}
-              className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300"
+              className="px-4 py-2 rounded-xl bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] text-xs font-bold text-[#2B2521] dark:text-[#F8F2EB] hover:bg-[#F5F1EA] dark:hover:bg-[#382A24] transition-colors"
             >
               Previous Card
             </button>
@@ -241,7 +257,7 @@ export const LanguageLearningPage: React.FC = () => {
                 setFlashcardIndex(prev => (prev < flashcards.length - 1 ? prev + 1 : 0));
                 setIsFlipped(false);
               }}
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-xs font-bold text-white shadow-lg shadow-indigo-600/30"
+              className="px-4 py-2 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-xs font-bold text-white shadow-sm transition-colors"
             >
               Next Card
             </button>
@@ -251,13 +267,13 @@ export const LanguageLearningPage: React.FC = () => {
 
       {/* Tab 3: Quiz */}
       {activeTab === 'quiz' && (
-        <div className="max-w-xl mx-auto p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
-          <div className="flex justify-between items-center text-xs font-bold text-slate-400">
+        <div className="max-w-xl mx-auto p-8 rounded-3xl bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] space-y-6 shadow-sm">
+          <div className="flex justify-between items-center text-xs font-bold text-[#756B63] dark:text-[#D6C6BA]">
             <span>Question {quizIndex + 1} of {quizQuestions.length}</span>
-            <span className="text-emerald-400">Score: {score}</span>
+            <span className="text-[#8F573F] dark:text-[#C58D70] font-bold">Score: {score}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-white">{quizQuestions[quizIndex].question}</h3>
+          <h3 className="text-lg font-bold text-[#2B2521] dark:text-[#F8F2EB]">{quizQuestions[quizIndex].question}</h3>
 
           <div className="space-y-3">
             {quizQuestions[quizIndex].options.map((option, idx) => (
@@ -267,11 +283,11 @@ export const LanguageLearningPage: React.FC = () => {
                 className={`w-full p-4 rounded-2xl text-xs font-semibold text-left transition-all border ${
                   isAnswered
                     ? option === quizQuestions[quizIndex].correctAnswer
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                      ? 'bg-[#F2E5DC] dark:bg-[#49342B] border-[#8F573F] dark:border-[#C58D70] text-[#8F573F] dark:text-[#C58D70]'
                       : option === selectedAnswer
-                      ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-400'
-                    : 'bg-slate-950 border-slate-800 hover:border-indigo-500 text-slate-200'
+                      ? 'bg-rose-100 border-rose-400 text-rose-800'
+                      : 'bg-[#F5F1EA] dark:bg-[#382A24] border-[#E4D9CE] dark:border-[#594238] text-[#756B63] dark:text-[#D6C6BA]'
+                    : 'bg-[#F5F1EA] dark:bg-[#382A24] border-[#E4D9CE] dark:border-[#594238] hover:border-[#8F573F] text-[#2B2521] dark:text-[#F8F2EB]'
                 }`}
               >
                 {option}
@@ -280,12 +296,12 @@ export const LanguageLearningPage: React.FC = () => {
           </div>
 
           {isAnswered && (
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2">
-              <span className="font-bold text-indigo-400 block uppercase tracking-wider text-[10px]">Explanation</span>
-              <p className="text-slate-300">{quizQuestions[quizIndex].explanation}</p>
+            <div className="p-4 rounded-xl bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-xs space-y-2">
+              <span className="font-bold text-[#8F573F] dark:text-[#C58D70] block uppercase tracking-wider text-[10px]">Explanation</span>
+              <p className="text-[#2B2521] dark:text-[#F8F2EB]">{quizQuestions[quizIndex].explanation}</p>
               <button
                 onClick={nextQuizQuestion}
-                className="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
+                className="mt-3 w-full py-2.5 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-white font-bold transition-colors shadow-sm"
               >
                 Continue Next Question
               </button>

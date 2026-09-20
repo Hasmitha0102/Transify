@@ -20,7 +20,7 @@ export function App() {
         <ToastProvider>
           <TranslationProvider>
             <Router>
-              <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+              <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] selection:bg-[var(--accent)] selection:text-white transition-colors duration-200">
                 <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
                 
                 <main className="flex-1">

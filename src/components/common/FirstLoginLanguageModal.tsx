@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Search, Check, Sparkles } from 'lucide-react';
+import { Search, Check, Sparkles } from 'lucide-react';
 import { SUPPORTED_LANGUAGES } from '../../utils/languages';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -26,9 +26,9 @@ export const FirstLoginLanguageModal: React.FC = () => {
   const handleSavePreference = async () => {
     setIsSaving(true);
     try {
-      // Save via API if backend available
       try {
-        await fetch('http://localhost:5000/api/auth/first-login-language', {
+        const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+        await fetch(`${apiBase}/auth/first-login-language`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userId: user.id, preferredLanguage: selectedCode })
@@ -53,33 +53,33 @@ export const FirstLoginLanguageModal: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="max-w-2xl w-full p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6 max-h-[85vh] flex flex-col justify-between"
+          className="max-w-2xl w-full p-8 rounded-3xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] shadow-[0_16px_48px_rgba(80,55,40,0.14)] space-y-6 max-h-[85vh] flex flex-col justify-between"
         >
           {/* Header */}
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center mx-auto shadow-xl shadow-indigo-500/30">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#8F573F] to-[#C58D70] flex items-center justify-center mx-auto shadow-md shadow-[#8F573F]/20">
               <Sparkles className="w-7 h-7 text-white" />
             </div>
-            <h2 className="text-2xl font-extrabold text-white">Choose Your Preferred Application Language</h2>
-            <p className="text-xs text-slate-400">
-              Welcome, <span className="text-indigo-400 font-bold">{user.name}</span>! Select your default target language for neural translations across Translify.
+            <h2 className="text-2xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB]">Choose Your Preferred Application Language</h2>
+            <p className="text-xs text-[#756B63] dark:text-[#D6C6BA]">
+              Welcome, <span className="text-[#8F573F] dark:text-[#C58D70] font-bold">{user.name}</span>! Select your default target language for neural translations across Translify.
             </p>
           </div>
 
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#756B63] dark:text-[#D6C6BA] absolute left-3.5 top-3" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search 50+ languages..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#FAF8F4] dark:bg-[#211A17] border border-[#E4D9CE] dark:border-[#594238] rounded-xl text-xs text-[#2B2521] dark:text-[#F8F2EB] placeholder-[#8A7D73] focus:outline-none focus:border-[#8F573F]"
             />
           </div>
 
@@ -92,31 +92,31 @@ export const FirstLoginLanguageModal: React.FC = () => {
                   key={lang.code}
                   type="button"
                   onClick={() => setSelectedCode(lang.code)}
-                  className={`p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
+                  className={`p-3 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600/20 border-indigo-500 text-indigo-200 shadow-md'
-                      : 'bg-slate-950 border-slate-800/80 text-slate-300 hover:border-slate-700'
+                      ? 'bg-[#F2E5DC] border-[#8F573F] text-[#8F573F] dark:bg-[#382A24] dark:border-[#C58D70] dark:text-[#F8F2EB] shadow-sm'
+                      : 'bg-[#FFFFFF] border-[#E4D9CE] text-[#2B2521] dark:bg-[#2D221E] dark:border-[#594238] dark:text-[#F8F2EB] hover:border-[#8F573F]'
                   }`}
                 >
                   <div className="flex items-center space-x-2.5 truncate">
                     <span className="text-xl">{lang.flag}</span>
                     <div className="truncate">
                       <p className="text-xs font-bold truncate">{lang.name}</p>
-                      <p className="text-[10px] text-slate-400 truncate">{lang.nativeName}</p>
+                      <p className="text-[10px] text-[#756B63] dark:text-[#D6C6BA] truncate">{lang.nativeName}</p>
                     </div>
                   </div>
-                  {isSelected && <Check className="w-4 h-4 text-indigo-400 shrink-0 ml-1" />}
+                  {isSelected && <Check className="w-4 h-4 text-[#8F573F] dark:text-[#C58D70] shrink-0 ml-1" />}
                 </button>
               );
             })}
           </div>
 
           {/* Footer Save CTA */}
-          <div className="pt-4 border-t border-slate-800 flex justify-end">
+          <div className="pt-4 border-t border-[#E4D9CE] dark:border-[#594238] flex justify-end">
             <button
               onClick={handleSavePreference}
               disabled={isSaving}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 hover:opacity-95 transition-all"
+              className="px-8 py-3 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-white font-bold text-xs shadow-md shadow-[#8F573F]/20 transition-all cursor-pointer"
             >
               {isSaving ? 'Saving Preference...' : 'Save & Continue to Translify'}
             </button>

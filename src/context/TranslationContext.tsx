@@ -4,7 +4,7 @@ import { StorageService } from '../services/storageService';
 
 interface TranslationContextType {
   history: TranslationRecord[];
-  addTranslation: (record: Omit<TranslationRecord, 'id' | 'timestamp' | 'isFavorite'>) => TranslationRecord;
+  addTranslation: (record: Omit<TranslationRecord, 'id' | 'timestamp' | 'isFavorite'>) => TranslationRecord | null;
   toggleFavorite: (id: string) => void;
   deleteItem: (id: string) => void;
   clearHistory: () => void;
@@ -19,8 +19,16 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setHistory(StorageService.getHistory());
   }, []);
 
-  const addTranslation = (record: Omit<TranslationRecord, 'id' | 'timestamp' | 'isFavorite'>) => {
-    const saved = StorageService.saveTranslation(record);
+  const addTranslation = (record: Omit<TranslationRecord, 'id' | 'timestamp' | 'isFavorite'>): TranslationRecord | null => {
+    if (!record || !record.sourceText || !record.sourceText.trim() || !record.translatedText || !record.translatedText.trim()) {
+      return null;
+    }
+    const cleanRecord = {
+      ...record,
+      sourceText: record.sourceText.trim(),
+      translatedText: record.translatedText.trim(),
+    };
+    const saved = StorageService.saveTranslation(cleanRecord);
     setHistory(prev => [saved, ...prev.filter(i => i.id !== saved.id)]);
     return saved;
   };

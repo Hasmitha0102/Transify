@@ -70,13 +70,13 @@ export const CameraTranslatorPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="border-b border-slate-800 pb-6 flex items-center justify-between">
+      <div className="border-b border-[#E4D9CE] dark:border-[#594238] pb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
-            <Camera className="w-7 h-7 text-purple-400" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B2521] dark:text-[#F8F2EB] flex items-center gap-3">
+            <Camera className="w-7 h-7 text-[#8F573F] dark:text-[#C58D70]" />
             Live Camera Visual Translator
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#756B63] dark:text-[#D6C6BA] mt-1">
             Capture real-time camera snapshots to detect street signs, menus, and labels with visual augmented text overlay.
           </p>
         </div>
@@ -87,7 +87,7 @@ export const CameraTranslatorPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Camera Viewfinder / Snapshot */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center min-h-[400px] relative space-y-4">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] flex flex-col items-center justify-center min-h-[400px] relative space-y-4 shadow-sm">
           <canvas ref={canvasRef} className="hidden" />
 
           {isCameraActive ? (
@@ -95,32 +95,32 @@ export const CameraTranslatorPage: React.FC = () => {
               <video ref={videoRef} className="w-full h-full object-cover" />
               <button
                 onClick={captureSnapshot}
-                className="absolute bottom-4 px-6 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-xl shadow-rose-600/30 flex items-center space-x-2"
+                className="absolute bottom-4 px-6 py-2.5 rounded-full bg-[#8F573F] hover:bg-[#7A4935] text-white font-bold text-xs shadow-xl flex items-center space-x-2 transition-colors cursor-pointer"
               >
                 <Camera className="w-4 h-4" />
                 <span>Capture Snapshot</span>
               </button>
             </div>
           ) : capturedImage ? (
-            <div className="relative w-full h-[360px] rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex items-center justify-center">
+            <div className="relative w-full h-[360px] rounded-xl overflow-hidden border border-[#E4D9CE] dark:border-[#594238] bg-[#241A16] flex items-center justify-center">
               <img src={capturedImage} alt="Captured scan" className="w-full h-full object-cover" />
               {/* Visual Text Overlay Box */}
               {translatedText && (
-                <div className="absolute top-1/2 left-10 right-10 -translate-y-1/2 p-4 rounded-xl bg-slate-950/90 border border-purple-500 text-purple-200 text-xs font-bold shadow-2xl backdrop-blur-md">
-                  <span className="text-[10px] text-purple-400 uppercase tracking-widest block mb-1">Live Overlay</span>
+                <div className="absolute top-1/2 left-8 right-8 -translate-y-1/2 p-4 rounded-xl bg-white/95 dark:bg-[#2D221E]/95 border border-[#8F573F] dark:border-[#C58D70] text-[#2B2521] dark:text-[#F8F2EB] text-xs font-bold shadow-2xl backdrop-blur-md">
+                  <span className="text-[10px] text-[#8F573F] dark:text-[#C58D70] uppercase tracking-widest block mb-1">Live Overlay</span>
                   {translatedText}
                 </div>
               )}
             </div>
           ) : (
             <div className="text-center space-y-4 py-12">
-              <div className="w-16 h-16 rounded-2xl bg-purple-600/20 text-purple-400 mx-auto flex items-center justify-center border border-purple-500/30">
+              <div className="w-16 h-16 rounded-2xl bg-[#F2E5DC] dark:bg-[#49342B] text-[#8F573F] dark:text-[#C58D70] mx-auto flex items-center justify-center border border-[#E4D9CE] dark:border-[#594238]">
                 <Camera className="w-8 h-8" />
               </div>
-              <p className="text-xs text-slate-400">Click below to enable your camera feed</p>
+              <p className="text-xs text-[#756B63] dark:text-[#D6C6BA]">Click below to enable your camera feed</p>
               <button
                 onClick={startCamera}
-                className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-lg shadow-purple-600/30"
+                className="px-6 py-2.5 rounded-xl bg-[#8F573F] hover:bg-[#7A4935] text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
               >
                 Open Camera
               </button>
@@ -130,7 +130,7 @@ export const CameraTranslatorPage: React.FC = () => {
           {capturedImage && (
             <button
               onClick={startCamera}
-              className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center space-x-1.5"
+              className="px-4 py-2 rounded-xl bg-[#F5F1EA] dark:bg-[#382A24] text-[#2B2521] dark:text-[#F8F2EB] border border-[#E4D9CE] dark:border-[#594238] hover:bg-[#E4D9CE]/50 text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retake Snapshot</span>
@@ -139,28 +139,28 @@ export const CameraTranslatorPage: React.FC = () => {
         </div>
 
         {/* Translation Results Panel */}
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] flex flex-col justify-between space-y-4 shadow-sm">
           <div>
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Detected Text in Frame</h3>
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 min-h-[100px]">
+            <h3 className="text-xs font-bold text-[#756B63] dark:text-[#D6C6BA] uppercase tracking-wider mb-2">Detected Text in Frame</h3>
+            <div className="p-3.5 rounded-xl bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-xs text-[#2B2521] dark:text-[#F8F2EB] min-h-[100px]">
               {detectedText || 'Detected text will display after snapshot capture...'}
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold text-indigo-400 uppercase tracking-wider">Translated Text</h3>
+              <h3 className="text-xs font-bold text-[#8F573F] dark:text-[#C58D70] uppercase tracking-wider">Translated Text</h3>
               {translatedText && (
                 <button
                   onClick={() => copyToClipboard(translatedText)}
-                  className="text-xs text-slate-400 hover:text-white flex items-center space-x-1"
+                  className="text-xs text-[#756B63] dark:text-[#D6C6BA] hover:text-[#8F573F] dark:hover:text-[#C58D70] flex items-center space-x-1 transition-colors cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>Copy</span>
                 </button>
               )}
             </div>
-            <div className="p-4 rounded-xl bg-indigo-950/20 border border-indigo-500/30 text-xs text-indigo-200 font-semibold min-h-[140px] leading-relaxed">
+            <div className="p-4 rounded-xl bg-[#F5F1EA] dark:bg-[#382A24] border border-[#E4D9CE] dark:border-[#594238] text-xs text-[#2B2521] dark:text-[#F8F2EB] font-semibold min-h-[140px] leading-relaxed">
               {isScanning ? 'Scanning camera frame...' : translatedText || 'Translated output will render here...'}
             </div>
           </div>

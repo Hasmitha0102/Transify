@@ -238,10 +238,10 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedId, onSelect
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+        <label className="text-xs font-bold uppercase tracking-wider text-[#756B63] dark:text-[#D6C6BA]">
           Choose Your Profile Avatar
         </label>
-        <span className="text-[10px] text-indigo-400 font-mono">5 Male • 5 Female Avatars</span>
+        <span className="text-[10px] text-[#8F573F] dark:text-[#C58D70] font-mono font-semibold">5 Male • 5 Female Avatars</span>
       </div>
 
       <div className="grid grid-cols-5 gap-3">
@@ -252,21 +252,21 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedId, onSelect
               key={avatar.id}
               type="button"
               onClick={() => onSelect(avatar.id)}
-              className={`p-1.5 rounded-2xl border-2 transition-all flex flex-col items-center justify-center group relative ${
+              className={`p-1.5 rounded-2xl border-2 transition-all flex flex-col items-center justify-center group relative cursor-pointer ${
                 isSelected
-                  ? 'border-indigo-500 bg-indigo-600/20 scale-105 shadow-lg shadow-indigo-500/30'
-                  : 'border-slate-800 bg-slate-950 hover:border-slate-700 hover:scale-102'
+                  ? 'border-[#8F573F] bg-[#F2E5DC] dark:bg-[#382A24] dark:border-[#C58D70] scale-105 shadow-sm'
+                  : 'border-[#E4D9CE] bg-[#FFFFFF] dark:border-[#594238] dark:bg-[#2D221E] hover:border-[#8F573F] hover:scale-102'
               }`}
               title={avatar.name}
             >
-              <div className="w-12 h-12 rounded-full overflow-hidden shadow-md">
+              <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm">
                 {avatar.svg}
               </div>
-              <span className="text-[9px] text-slate-400 mt-1 font-medium truncate max-w-full">
+              <span className="text-[9px] text-[#756B63] dark:text-[#D6C6BA] mt-1 font-medium truncate max-w-full">
                 {avatar.gender === 'male' ? 'Male' : 'Female'}
               </span>
               {isSelected && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-white text-[9px] flex items-center justify-center font-bold shadow">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#8F573F] text-white text-[9px] flex items-center justify-center font-bold shadow">
                   ✓
                 </span>
               )}

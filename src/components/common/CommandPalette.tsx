@@ -52,9 +52,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
-        else {
-          // Open handled by parent listener
-        }
       }
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -68,25 +65,25 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/40 backdrop-blur-sm">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+          className="w-full max-w-xl bg-[#FFFFFF] dark:bg-[#2D221E] border border-[#E4D9CE] dark:border-[#594238] rounded-2xl shadow-[0_16px_48px_rgba(80,55,40,0.16)] overflow-hidden"
         >
           {/* Search Header */}
-          <div className="flex items-center px-4 py-3 border-b border-slate-800">
-            <Search className="w-5 h-5 text-indigo-400 mr-3" />
+          <div className="flex items-center px-4 py-3.5 border-b border-[#E4D9CE] dark:border-[#594238]">
+            <Search className="w-5 h-5 text-[#8F573F] dark:text-[#C58D70] mr-3" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Type a command or search feature..."
               autoFocus
-              className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#2B2521] dark:text-[#F8F2EB] placeholder-[#8A7D73] focus:outline-none"
             />
-            <button onClick={onClose} className="p-1 text-slate-400 hover:text-white">
+            <button onClick={onClose} className="p-1 text-[#756B63] hover:text-[#2B2521] dark:text-[#D6C6BA] dark:hover:text-[#F8F2EB]">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -94,7 +91,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           {/* Results List */}
           <div className="max-h-80 overflow-y-auto p-2 space-y-1">
             {filtered.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-500">
+              <div className="p-6 text-center text-xs text-[#756B63] dark:text-[#D6C6BA]">
                 No matching feature found.
               </div>
             ) : (
@@ -107,15 +104,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       navigate(cmd.path);
                       onClose();
                     }}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-indigo-600/20 text-slate-300 hover:text-white transition-all text-left group"
+                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F5F1EA] dark:hover:bg-[#382A24] text-[#2B2521] dark:text-[#F8F2EB] transition-all text-left group cursor-pointer"
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="p-2 rounded-lg bg-slate-800 text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                      <div className="p-2 rounded-lg bg-[#F2E5DC] dark:bg-[#382A24] text-[#8F573F] dark:text-[#C58D70] group-hover:bg-[#8F573F] group-hover:text-white transition-colors">
                         <Icon className="w-4 h-4" />
                       </div>
                       <span className="text-xs font-semibold">{cmd.name}</span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#FAF8F4] dark:bg-[#211A17] text-[#756B63] dark:text-[#D6C6BA] font-mono border border-[#E4D9CE] dark:border-[#594238]">
                       {cmd.cat}
                     </span>
                   </button>
@@ -124,7 +121,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             )}
           </div>
 
-          <div className="px-4 py-2 border-t border-slate-800 bg-slate-950 text-[10px] text-slate-500 flex justify-between">
+          <div className="px-4 py-2 border-t border-[#E4D9CE] dark:border-[#594238] bg-[#FAF8F4] dark:bg-[#211A17] text-[10px] text-[#756B63] dark:text-[#D6C6BA] flex justify-between">
             <span>Navigation Shortcut</span>
             <span className="font-mono">ESC to close</span>
           </div>

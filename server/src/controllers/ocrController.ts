@@ -5,7 +5,7 @@ export const processOcrImage = async (req: Request, res: Response) => {
     const { imageBase64, targetLang = 'es' } = req.body;
 
     // Simulated/Real OCR API processing endpoint
-    const extractedText = 'LinguaAI OCR Engine: Intelligent neural character recognition and text extraction.';
+    const extractedText = 'Translify OCR Engine: Intelligent neural character recognition and text extraction.';
     
     let translatedText = `[Traducción OCR ${targetLang.toUpperCase()}] ${extractedText}`;
 
